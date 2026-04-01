@@ -43,67 +43,31 @@ for (const country of COUNTRIES) {
   console.log(`  ${cc}: ${count} entries`);
 }
 
-// Swiss banks (SIX SIC IID codes → BIC)
-const CH_BANKS: Record<string, BICEntry> = {
-  '00230': { bic: 'UBSWCHZH80A', bank_name: 'UBS Switzerland AG', city: 'Zurich' },
-  '00240': { bic: 'UBSWCHZH80A', bank_name: 'UBS Switzerland AG', city: 'Zurich' },
-  '00251': { bic: 'UBSWCHZH80A', bank_name: 'UBS Switzerland AG', city: 'Zurich' },
-  '00253': { bic: 'UBSWCHZH80A', bank_name: 'UBS Switzerland AG', city: 'Zurich' },
-  '00254': { bic: 'UBSWCHZH80A', bank_name: 'UBS Switzerland AG', city: 'Zurich' },
-  '00259': { bic: 'UBSWCHZH80A', bank_name: 'UBS Switzerland AG', city: 'Zurich' },
-  '00279': { bic: 'UBSWCHZH80A', bank_name: 'UBS Switzerland AG', city: 'Zurich' },
-  '00292': { bic: 'UBSWCHZH80A', bank_name: 'UBS Switzerland AG', city: 'Zurich' },
-  '00206': { bic: 'UBSWCHZH80A', bank_name: 'UBS Switzerland AG', city: 'Zurich' },
-  '04835': { bic: 'CRESCHZZ80A', bank_name: 'Credit Suisse (Schweiz) AG', city: 'Zurich' },
-  '04836': { bic: 'CRESCHZZ80A', bank_name: 'Credit Suisse (Schweiz) AG', city: 'Zurich' },
-  '04837': { bic: 'CRESCHZZ80A', bank_name: 'Credit Suisse (Schweiz) AG', city: 'Zurich' },
-  '04838': { bic: 'CRESCHZZ80A', bank_name: 'Credit Suisse (Schweiz) AG', city: 'Zurich' },
-  '04839': { bic: 'CRESCHZZ80A', bank_name: 'Credit Suisse (Schweiz) AG', city: 'Zurich' },
-  '08880': { bic: 'RAABORSLXXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '08081': { bic: 'RAABORSLXXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '00700': { bic: 'ZKBKCHZZ80A', bank_name: 'Zürcher Kantonalbank', city: 'Zurich' },
-  '00762': { bic: 'ZKBKCHZZ80A', bank_name: 'Zürcher Kantonalbank', city: 'Zurich' },
-  '00769': { bic: 'ZKBKCHZZ80A', bank_name: 'Zürcher Kantonalbank', city: 'Zurich' },
-  '06800': { bic: 'BCVLCH2LXXX', bank_name: 'Banque Cantonale Vaudoise', city: 'Lausanne' },
-  '06808': { bic: 'BCVLCH2LXXX', bank_name: 'Banque Cantonale Vaudoise', city: 'Lausanne' },
-  '00768': { bic: 'PABORSLXXX', bank_name: 'PostFinance AG', city: 'Bern' },
-  '09000': { bic: 'POFICHBEXXX', bank_name: 'PostFinance AG', city: 'Bern' },
-  '00588': { bic: 'KBBECH22XXX', bank_name: 'Basler Kantonalbank', city: 'Basel' },
-  '07700': { bic: 'BCGECHGGXXX', bank_name: 'Banque Cantonale de Genève', city: 'Geneva' },
-  '07620': { bic: 'BCGECHGGXXX', bank_name: 'Banque Cantonale de Genève', city: 'Geneva' },
-  '00767': { bic: 'SNBZCHZZXXX', bank_name: 'Swiss National Bank', city: 'Bern' },
-  '06900': { bic: 'BCNECHGGXXX', bank_name: 'Banque Cantonale Neuchâteloise', city: 'Neuchâtel' },
-  '07800': { bic: 'BFROCHGGXXX', bank_name: 'Banque Cantonale de Fribourg', city: 'Fribourg' },
-  '07600': { bic: 'BCVSCH2LXXX', bank_name: 'Banque Cantonale du Valais', city: 'Sion' },
-  '00779': { bic: 'BCZHCHZZ80A', bank_name: 'Berner Kantonalbank', city: 'Bern' },
-  '00774': { bic: 'LNBPCHGGXXX', bank_name: 'Luzerner Kantonalbank', city: 'Luzern' },
-  '00778': { bic: 'SGKBCH2222A', bank_name: 'St. Galler Kantonalbank', city: 'St. Gallen' },
-  '00766': { bic: 'GRKBCH2270A', bank_name: 'Graubündner Kantonalbank', city: 'Chur' },
-  '00776': { bic: 'KBTGCH22XXX', bank_name: 'Thurgauer Kantonalbank', city: 'Weinfelden' },
-  '00112': { bic: 'BABORSLXXX', bank_name: 'Bank Julius Bär', city: 'Zurich' },
-  '08401': { bic: 'MIGOCHZZXXX', bank_name: 'Migros Bank AG', city: 'Zurich' },
-  '08412': { bic: 'MIGOCHZZXXX', bank_name: 'Migros Bank AG', city: 'Zurich' },
-  '00261': { bic: 'UBSWCHZH80A', bank_name: 'UBS Switzerland AG', city: 'Zurich' },
-  '00275': { bic: 'UBSWCHZH80A', bank_name: 'UBS Switzerland AG', city: 'Zurich' },
-  '08017': { bic: 'RAIFCH22XXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '08080': { bic: 'RAIFCH22XXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '08153': { bic: 'RAIFCH22XXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '08236': { bic: 'RAIFCH22XXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '08305': { bic: 'RAIFCH22XXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '08487': { bic: 'RAIFCH22XXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '08536': { bic: 'RAIFCH22XXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '08574': { bic: 'RAIFCH22XXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '08616': { bic: 'RAIFCH22XXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '08681': { bic: 'RAIFCH22XXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '08779': { bic: 'RAIFCH22XXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '08810': { bic: 'RAIFCH22XXX', bank_name: 'Raiffeisen Schweiz', city: 'St. Gallen' },
-  '00483': { bic: 'CRESCHZZ80A', bank_name: 'Credit Suisse (Schweiz) AG', city: 'Zurich' },
-};
-
-for (const [bankCode, entry] of Object.entries(CH_BANKS)) {
-  result[`CH:${bankCode}`] = entry;
+// Swiss banks — from SIX Bank Master API (official, public, updated daily)
+const SIX_CSV_URL = 'https://api.six-group.com/api/epcd/bankmaster/v3/bankmaster_V3.csv';
+const sixTmpFile = '/tmp/six_bankmaster.csv';
+if (!existsSync(sixTmpFile)) {
+  console.log('  Downloading SIX Bank Master...');
+  execSync(`curl -sL "${SIX_CSV_URL}" -o ${sixTmpFile}`);
 }
-console.log(`  CH: ${Object.keys(CH_BANKS).length} entries (manual)`);
+const sixCsv = readFileSync(sixTmpFile, 'utf-8');
+const sixLines = sixCsv.split(/\r?\n/).filter(l => l.trim());
+let chCount = 0;
+// Header: IID/QR-IID;Valid on;Concatenation;New IID/QR-IID;SIC IID;Headquarters;IID type;QR-IID allocation;Name of bank/institution;Street Name;Building Number;Post Code;Town Name;Country;BIC;...
+for (let i = 1; i < sixLines.length; i++) {
+  const cols = sixLines[i].split(';');
+  const iid = cols[0]?.trim();
+  const bankName = cols[8]?.trim();
+  const city = cols[12]?.trim();
+  const bic = cols[14]?.trim();
+  if (iid && bic && bic.length >= 8) {
+    // Pad IID to 5 digits (Swiss IBAN bank code is 5 digits)
+    const paddedIID = iid.padStart(5, '0');
+    result[`CH:${paddedIID}`] = { bic, bank_name: bankName || undefined, city: city || undefined };
+    chCount++;
+  }
+}
+console.log(`  CH: ${chCount} entries (SIX Bank Master)`);
 
 // UK banks (sort codes → BIC, major banks)
 const GB_BANKS: Record<string, BICEntry> = {

@@ -5,6 +5,8 @@ import { logger } from 'hono/logger';
 import { validate } from './routes/validate.js';
 import { batch } from './routes/batch.js';
 import { health } from './routes/health.js';
+import { demo } from './routes/demo.js';
+import { landing } from './routes/landing.js';
 import { createX402Middleware } from './middleware/x402.js';
 
 const app = new Hono();
@@ -20,21 +22,10 @@ app.use('/v1/*', createX402Middleware());
 app.route('/', validate);
 app.route('/', batch);
 app.route('/', health);
+app.route('/', demo);
 
-// Root
-app.get('/', (c) => {
-  return c.json({
-    name: 'IBANValidatorAPI',
-    version: '1.0.0',
-    description: 'IBAN validation + BIC/SWIFT lookup with x402 micropayments',
-    endpoints: {
-      'POST /v1/validate': '$0.002 USDC — Validate single IBAN',
-      'POST /v1/batch': '$0.015 USDC — Validate up to 10 IBANs',
-      'GET /health': 'Free — Health check + stats',
-    },
-    docs: 'https://github.com/cammac-creator/ibanvalidator',
-  });
-});
+// Landing page (must be last — catches GET /)
+app.route('/', landing);
 
 const port = parseInt(process.env.PORT ?? '3000', 10);
 

@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { validateIBAN } from '../lib/iban.js';
 import { lookupBIC } from '../lib/bic.js';
+import { recordBatch } from '../lib/stats.js';
 import type { IBANValidationResult } from '../types.js';
 
 const batch = new Hono();
@@ -29,10 +30,13 @@ batch.post('/v1/batch', async (c) => {
   const totalCost = 0.015;
   const processingMs = Math.round((performance.now() - start) * 100) / 100;
 
+  const validCount = results.filter((r) => r.valid).length;
+  recordBatch(results.length, validCount, totalCost);
+
   return c.json({
     results,
     count: results.length,
-    valid_count: results.filter((r) => r.valid).length,
+    valid_count: validCount,
     cost_usdc: totalCost,
     processing_ms: processingMs,
   });
